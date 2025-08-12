@@ -1,23 +1,22 @@
 package com.domain.wiseSaying.controller
 
 import com.Rq
-import com.domain.wiseSaying.entity.WiseSaying
+import com.domain.wiseSaying.service.WiseSayingService
 
 class WiseSayingController {
-    var id = 0
-    val wiseList = mutableListOf<WiseSaying>()
+    private val wiseSayingService = WiseSayingService()
 
     // 등록 명령어처리
     fun actionWrite(rqInput: Rq){
         // 명언 입력 받기
         print("명언 : ")
-        val wiseSaying = readlnOrNull()?.trim() ?: ""
+        val content = readlnOrNull()?.trim() ?: ""
         // 작가 입력 받기
         print("작가 : ")
         val author = readlnOrNull()?.trim() ?: ""
-        id++
-        println("${id}번 명언이 등록되었습니다.")
-        wiseList.add(WiseSaying(id, author, wiseSaying))
+
+        val wiseSaying = wiseSayingService.write(content, author)
+        println("${wiseSaying.id}번 명언이 등록되었습니다.")
     }
 
     fun actionList(rqInput: Rq){
@@ -25,7 +24,7 @@ class WiseSayingController {
         println("---------------")
 
         // 등록된 명언 목록 비었을 때
-        if (wiseList.isEmpty()) {
+        if (wiseSayingService.isEmpty()) {
             println("등록된 명언이 없습니다.")
             return
 
@@ -35,7 +34,8 @@ class WiseSayingController {
 //                    println("${it.id} / ${it.author} / ${it.content}")
 //                }
             // 2. forEach를 사용
-            wiseList.forEach {
+            // it은 람다식에서 사용되는 기본 변수명으로, WiseSaying 객체를 나타냄
+            wiseSayingService.findAll().forEach {
                 println("${it.id} / ${it.author} / ${it.content}")
             }
         }
@@ -55,7 +55,7 @@ class WiseSayingController {
         // id에 해당하는 명언 찾기
         // firstOrNull()은 조건에 맞는 첫 번째 요소를 찾고, 없으면 null을 반환
         // it은 WiseSaying 객체를 의미
-        val wiseSaying = wiseList.firstOrNull() { it.id == id }
+        val wiseSaying = wiseSayingService.findbyId(id)
 
         if (wiseSaying == null){
             // 여기는 wiseSaying 변수가 null인 경우 (nullable 타입)
@@ -63,7 +63,7 @@ class WiseSayingController {
             return
         } else {
             // 여기서부터는 wiseSaying 변수가 nullable이 아님, 스마트 캐스팅
-            wiseList.remove(wiseSaying)
+            wiseSayingService.delete(wiseSaying)
             println("${id}번 명언이 삭제되었습니다.")
         }
     }
@@ -81,7 +81,7 @@ class WiseSayingController {
         // id에 해당하는 명언 찾기
         // firstOrNull()은 조건에 맞는 첫 번째 요소를 찾고, 없으면 null을 반환
         // it은 WiseSaying 객체를 의미
-        val wiseSaying = wiseList.firstOrNull() { it.id == id }
+        val wiseSaying = wiseSayingService.findbyId(id)
 
         if (wiseSaying == null){
             // 여기는 wiseSaying 변수가 null인 경우 (nullable 타입)
@@ -97,7 +97,7 @@ class WiseSayingController {
             print("명언(수정) : ")
             val newContent = readlnOrNull()!!.trim()
 
-            wiseSaying.update(newAuthor, newContent)
+            wiseSayingService.update  (wiseSaying, newAuthor, newContent)
         }
     }
 }
