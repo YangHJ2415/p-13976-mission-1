@@ -36,6 +36,7 @@ fun main() {
             // 등록된 명언 목록 비었을 때
             if (wiseList.isEmpty()) {
                 println("등록된 명언이 없습니다.")
+                continue
 
             } else {
                 // 1. for - in 연산자를 사용
@@ -55,13 +56,19 @@ fun main() {
             // default
             if(id == 0){
                 println("id를 정확히 입력해 주세요")
+                continue
             }
 
-            val removed = wiseList.removeIf { it.id == id }
-            if (removed){
-                println("${id}번 명언이 삭제되었습니다.")
-            } else {
+            //wiseList에서 id에 해당하는 명언을 찾아서 삭제
+            val wiseSaying = wiseList.firstOrNull() { it.id == id }
+            if (wiseSaying == null){
+                // 여기는 wiseSaying 변수가 null인 경우 (nullable 타입)
                 println("${id}번 명언은 존재하지 않습니다.")
+                continue
+            } else {
+                // 여기서부터는 wiseSaying 변수가 nullable이 아님, 스마트 캐스팅
+                wiseList.remove(wiseSaying)
+                println("${id}번 명언이 삭제되었습니다.")
             }
         }
     }
