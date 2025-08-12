@@ -15,6 +15,7 @@ fun main() {
         val rqInput = Rq(input)
 
         if (rqInput.action == "종료") break
+
         // 등록 명령어처리
         else if (rqInput.action == "등록"){
             // 명언 입력 받기
@@ -49,7 +50,19 @@ fun main() {
 
         // 삭제 명령어 처리
         } else if (rqInput.action == "삭제") {
+            val id = rqInput.getParamValueAsInt("id", 0)
 
+            // default
+            if(id == 0){
+                println("id를 정확히 입력해 주세요")
+            }
+
+            val removed = wiseList.removeIf { it.id == id }
+            if (removed){
+                println("${id}번 명언이 삭제되었습니다.")
+            } else {
+                println("${id}번 명언은 존재하지 않습니다.")
+            }
         }
     }
 }

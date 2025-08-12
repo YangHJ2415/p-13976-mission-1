@@ -36,6 +36,10 @@ class Rq(cmd: String) {
                 // 파라미터 이름과 값을 분리하여 paramMap에 저장
                 val paramName = queryParamBits[0].trim()
                 val paramValue = queryParamBits[1].trim()
+
+                // paramName에 해당하는 값 저장
+                // 예: paramMap["id"] = "1", paramMap["name"] = "John"
+                paramMap[paramName] = paramValue
             }
         }
     }
