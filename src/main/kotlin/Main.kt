@@ -1,7 +1,7 @@
 package com
 
 fun main() {
-    var cnt = 0
+    var id = 0
     val wiseList = mutableListOf<WiseSaying>()
 
     println("== 명언 앱 ==")
@@ -18,9 +18,9 @@ fun main() {
             // 작가 입력 받기
             print("작가 : ")
             val author = readlnOrNull()?.trim() ?: ""
-            cnt++
-            println("${cnt}번 명언이 등록되었습니다.")
-            wiseList.add(WiseSaying(cnt, author, wiseSaying))
+            id++
+            println("${id}번 명언이 등록되었습니다.")
+            wiseList.add(WiseSaying(id, author, wiseSaying))
         } else if (input == "목록") {
             println("번호 / 작가 / 명언")
             println("---------------")
@@ -28,15 +28,17 @@ fun main() {
             if (wiseList.isEmpty()) {
                 println("등록된 명언이 없습니다.")
             } else {
-//                1. in 연산자를 사용
-//                for (wiseSaying in wiseList) {
-//                    println("${wiseSaying.id} / ${wiseSaying.author} / ${wiseSaying.content}")
+                // 1. for - in 연산자를 사용
+//                for (it in wiseList) {
+//                    println("${it.id} / ${it.author} / ${it.content}")
 //                }
                 // 2. forEach를 사용
                 wiseList.forEach {
                     println("${it.id} / ${it.author} / ${it.content}")
                 }
             }
+        } else if (input == "삭제") {
+
         }
     }
 }
