@@ -1,10 +1,10 @@
 package com.domain.wiseSaying.controller
 
-import com.Rq
-import com.domain.wiseSaying.service.WiseSayingService
+import com.global.bean.SingletonScope
+import com.global.rq.Rq
 
 class WiseSayingController {
-    private val wiseSayingService = WiseSayingService()
+    private val wiseSayingService = SingletonScope.wiseSayingService
 
     // 등록 명령어처리
     fun actionWrite(rqInput: Rq){

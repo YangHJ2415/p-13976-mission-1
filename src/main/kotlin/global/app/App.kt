@@ -1,13 +1,12 @@
-package com
+package com.global.app
 
-import com.domain.system.SystemController
-import com.domain.wiseSaying.controller.WiseSayingController
+import com.global.bean.SingletonScope.systemController
+import com.global.bean.SingletonScope.wiseSayingController
+import com.global.rq.Rq
 
 class App {
 
     fun run(){
-        val wiseSayingController = WiseSayingController()
-        val sysTemController = SystemController()
 
         println("== 명언 앱 ==")
 
@@ -24,7 +23,7 @@ class App {
             // if 대신 when으로 처리
             when (rqInput.action){
                 "종료" -> {
-                    sysTemController.actionExit(rqInput)
+                    systemController.actionExit(rqInput)
                     break
                 }
                 "등록" -> wiseSayingController.actionWrite(rqInput)
