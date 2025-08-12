@@ -30,6 +30,7 @@ class App {
                 "등록" -> wiseSayingController.actionWrite(rqInput)
                 "목록" -> wiseSayingController.actionList(rqInput)
                 "삭제" -> wiseSayingController.actionDelete(rqInput)
+                "수정" -> wiseSayingController.actionModify(rqInput)
             }
         }
     }

@@ -52,8 +52,11 @@ class WiseSayingController {
             return
         }
 
-        //wiseList에서 id에 해당하는 명언을 찾아서 삭제
+        // id에 해당하는 명언 찾기
+        // firstOrNull()은 조건에 맞는 첫 번째 요소를 찾고, 없으면 null을 반환
+        // it은 WiseSaying 객체를 의미
         val wiseSaying = wiseList.firstOrNull() { it.id == id }
+
         if (wiseSaying == null){
             // 여기는 wiseSaying 변수가 null인 경우 (nullable 타입)
             println("${id}번 명언은 존재하지 않습니다.")
@@ -65,4 +68,36 @@ class WiseSayingController {
         }
     }
 
+    // 수정 명령어 처리
+    fun actionModify(rqInput: Rq) {
+        val id = rqInput.getParamValueAsInt("id", 0)
+
+        // default
+        if(id == 0){
+            println("id를 정확히 입력해 주세요")
+            return
+        }
+
+        // id에 해당하는 명언 찾기
+        // firstOrNull()은 조건에 맞는 첫 번째 요소를 찾고, 없으면 null을 반환
+        // it은 WiseSaying 객체를 의미
+        val wiseSaying = wiseList.firstOrNull() { it.id == id }
+
+        if (wiseSaying == null){
+            // 여기는 wiseSaying 변수가 null인 경우 (nullable 타입)
+            println("${id}번 명언은 존재하지 않습니다.")
+            return
+        } else {
+            // 여기서부터는 wiseSaying 변수가 nullable이 아님, 스마트 캐스팅
+            println("작가(기존) : ${wiseSaying.author}")
+            print("작가(수정) : ")
+            val newAuthor = readlnOrNull()!!.trim()
+
+            println("명언(기존) : ${wiseSaying.content}")
+            print("명언(수정) : ")
+            val newContent = readlnOrNull()!!.trim()
+
+            wiseSaying.update(newAuthor, newContent)
+        }
+    }
 }
